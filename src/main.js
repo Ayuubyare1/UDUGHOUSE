@@ -7,7 +7,7 @@ let products=[],cart=JSON.parse(localStorage.getItem('udug-cart')||'{}'),cat='Dh
 const app=$('#app');
 function total(){return products.reduce((n,p)=>n+(cart[p.id]||0)*Number(p.price),0)}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
-function save(){localStorage.setItem('udug-cart',JSON.stringify(cart));renderHome()}
+function save(){localStorage.setItem('udug-cart',JSON.stringify(cart));home()}
 function toast(s){let t=$('#toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}
 function header(){return '<header><a class="brand" href="#"><i>U</i><span>UDUG<b>HOUSE</b><small>SCENT • BEAUTY • LIVING</small></span></a><nav><a href="#shop">Dukaanka</a><a href="#story">Sheekadeenna</a><a href="#contact">Nala soo xiriir</a></nav><div><a class="admin" href="#admin">Admin Login</a><button id="bag">Bag <b>'+count()+'</b></button><button class="menu" id="menu">☰</button></div></header>'}
 function footer(){return '<footer id="contact"><b>UDUGHOUSE</b><p>Udgoon, qurux iyo tayo — hal meel.</p><a href="https://wa.me/'+wa+'">WhatsApp +252 906 996 670 ↗</a><small>© 2026 UDUGHOUSE. Xuquuqdu way dhowran tahay.</small></footer>'}
