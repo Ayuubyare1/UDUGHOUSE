@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import './style.css';
 const url=import.meta.env.VITE_SUPABASE_URL,key=import.meta.env.VITE_SUPABASE_ANON_KEY;
-const admin='cadeayuub310@gmail.com',wa='252906996670',db=url&&key?createClient(url,key):null;
+const admin='bisharo699@gmail.com',wa='252906996670',db=url&&key?createClient(url,key):null;
 const $=s=>document.querySelector(s),money=n=>'$'+Number(n||0).toFixed(2),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let products=[],cart=JSON.parse(localStorage.getItem('udug-cart')||'{}'),cat='Dhammaan',search='',user=null;
 const app=$('#app');
@@ -9,7 +9,7 @@ function total(){return products.reduce((n,p)=>n+(cart[p.id]||0)*Number(p.price)
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 function save(){localStorage.setItem('udug-cart',JSON.stringify(cart));home()}
 function toast(s){let t=$('#toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}
-function header(){return '<header><a class="brand" href="#"><i>U</i><span>UDUG<b>HOUSE</b><small>SCENT • BEAUTY • LIVING</small></span></a><nav><a href="#shop">Dukaanka</a><a href="#story">Sheekadeenna</a><a href="#contact">Nala soo xiriir</a></nav><div><a class="admin" href="#admin">Admin Login</a><button id="bag">Bag <b>'+count()+'</b></button><button class="menu" id="menu">☰</button></div></header>'}
+function header(){return '<header><a class="brand" href="#"><i>U</i><span>UDUG<b>HOUSE</b><small>SCENT • BEAUTY • LIVING</small></span></a><nav><a href="#shop">Dukaanka</a><a href="#story">Sheekadeenna</a><a href="#contact">Nala soo xiriir</a></nav><div class="head-actions"><div class="avatar-wrap"><button class="avatar" id="avatarBtn" aria-label="Admin login" title="Admin login">U</button><div class="avatar-menu" id="avatarMenu"><h3>Admin Login</h3><form id="avatarLogin"><label>Email<input value="'+admin+'" readonly></label><label>Password<input name="password" type="password" placeholder="Geli password-ka" required></label><button class="goldbtn full">Gal dashboard-ka</button></form><small>Gelitaanka maamulka oo keliya.</small></div></div><button id="bag">Bag <b>'+count()+'</b></button><button class="menu" id="menu">☰</button></div></header>'}
 function footer(){return '<footer id="contact"><b>UDUGHOUSE</b><p>Udgoon, qurux iyo tayo — hal meel.</p><a href="https://wa.me/'+wa+'">WhatsApp +252 906 996 670 ↗</a><small>© 2026 UDUGHOUSE. Xuquuqdu way dhowran tahay.</small></footer>'}
 function image(p){return p.image_url||'https://placehold.co/600x600/12231a/d8b66c?text='+encodeURIComponent(p.emoji||'UDUGHOUSE')}
 function home(){let cats=['Dhammaan',...new Set(products.map(p=>p.category))],items=products.filter(p=>(cat==='Dhammaan'||p.category===cat)&&(!search||(p.name+' '+p.category+' '+p.description).toLowerCase().includes(search.toLowerCase())));app.innerHTML=header()+
@@ -22,6 +22,8 @@ $('#search').oninput=e=>{search=e.target.value;let pos=scrollY;home();scrollTo(0
 document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;home()});
 document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{let id=b.dataset.add;cart[id]=(cart[id]||0)+1;save();openCart()});
 $('#bag').onclick=openCart;$('#close').onclick=closeCart;$('#shade').onclick=closeCart;
+$('#avatarBtn').onclick=()=>$('#avatarMenu').classList.toggle('open');
+$('#avatarLogin').onsubmit=async e=>{e.preventDefault();if(!db)return toast('Database lama xirin.');let btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Waa la hubinayaa...';let {data,error}=await db.auth.signInWithPassword({email:admin,password:new FormData(e.target).get('password')});btn.disabled=false;btn.textContent='Gal dashboard-ka';if(error)return toast('Email ama password waa khalad.');if(data.user.email.toLowerCase()!==admin){await db.auth.signOut();return toast('Admin access lama oggola.')}user=data.user;$('#avatarMenu').classList.remove('open');location.hash='#admin';dashboard();};
 $('#menu').onclick=()=>document.querySelector('nav').classList.toggle('show');
 }
 function openCart(){$('#drawer').classList.add('open');$('#shade').classList.add('show');cartView()}
