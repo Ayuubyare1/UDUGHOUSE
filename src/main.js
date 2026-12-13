@@ -5,7 +5,8 @@ const wa='252906996670',db=url&&key?createClient(url,key):null;
 const $=s=>document.querySelector(s),money=n=>'$'+Number(n||0).toFixed(2),safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let products=[],cart=JSON.parse(localStorage.getItem('udug-cart')||'{}'),cat='All',search='',user=null,adminToken=sessionStorage.getItem('udug-admin-token')||null;
 const app=$('#app');
-function salePrice(p){return Math.max(0,Number(p.price||0)-Number(p.discount||0))}\nfunction total(){return products.reduce((n,p)=>n+(cart[p.id]||0)*salePrice(p),0)}
+function salePrice(p){return Math.max(0,Number(p.price||0)-Number(p.discount||0))}
+function total(){return products.reduce((n,p)=>n+(cart[p.id]||0)*salePrice(p),0)}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
 function save(){localStorage.setItem('udug-cart',JSON.stringify(cart));let bag=$('#bag');if(bag){let badge=bag.querySelector('.cart-count');if(badge)badge.textContent=count();}}
 function toast(s){let t=$('#toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}
