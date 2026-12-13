@@ -120,3 +120,97 @@ footer a:has(.whatsapp-svg){padding:10px 15px;border:1px solid rgba(37,211,102,.
 footer .contact-help{max-width:390px;line-height:1.7;color:#e4e0d5;font-size:11px}
 footer .contact-help b{color:#25D366;white-space:nowrap}
 @media(max-width:520px){footer .contact-help{max-width:100%;line-height:1.8}}
+
+
+/* Dark navy blue admin theme */
+.admin-shell{background:#071426;color:#eaf2ff}
+.admin-sidebar{background:#091a31;border-color:#18365b}
+.admin-brand{border-color:#1c3b61}
+.admin-brand>span{border-color:#4b9dff;color:#78b8ff}
+.admin-brand small,.admin-side-label{color:#829bb9}
+.side-link{color:#b4c7df}
+.side-link.active,.side-link:hover{background:#142f50;color:#78b8ff}
+.user-dot{background:#173b63;color:#8fc4ff}
+.admin-user{border-color:#1c3b61}
+.admin-user small{color:#8ba4c2}
+.admin-main{color:#eaf2ff}
+.admin-top{border-color:#1b385a}
+.admin-top small{color:#8ca8c9}
+.admin-top-right{color:#9eb5d2}
+.live-dot{background:#48c7a0}
+.top-logout{border-color:#315b87;background:#102b49;color:#a9d2ff}
+.top-logout:active{background:#173e68}
+.admin-metrics div{background:linear-gradient(145deg,#12345a,#0b203a);border-color:#244b73}
+.admin-metrics div small{color:#a5bdd9}
+.admin-metrics div b{color:#75b7ff}
+.admin-metrics div span{color:#8ca8c8}
+.admin-tabs{border-color:#1e4168}
+.admin-tabs button{color:#a9bfd9}
+.admin-tabs button.selected{border-bottom-color:#4c9fff;color:#83c0ff}
+.admin-tabs button span{color:#8ba9cb}
+#analyticsTab{border-color:#315b87;background:#102c4c;color:#b7d5f7}
+#analyticsTab.selected{background:#2878c7;color:#fff;border-color:#4298ef}
+.section-head p,.editor-heading p{color:#91a9c6}
+.add-product{background:#2878c7;color:#fff}
+.product-table{background:#0c2039;border-color:#1e4168}
+.product-table th{background:#112c4c;color:#9fcaff}
+.product-table td{border-color:#1b3a5d;color:#c4d5e9}
+.product-cell b{color:#edf5ff}
+.product-cell img,.no-image{background:#173657}
+.price-cell{color:#8fc4ff!important}
+.stock-pill.available{background:#123b3a;color:#77ddc2}
+.stock-pill.unavailable{background:#49302a;color:#ffc09e}
+.table-action{border-color:#396a9d!important;color:#a8d2ff}
+.delete-action{border-color:#754a57!important;color:#ffabb7!important}
+.empty-admin,.loading-admin{color:#91a9c6}
+.product-editor{background:#0d2340;border-color:#28517b}
+.editor-heading{border-color:#23466c}
+.cancel-edit{border-color:#365e87;color:#b5d4f4}
+.image-preview{background:#102d4d;border-color:#4779aa;color:#a2bfdf}
+.upload-label{background:#15385e;border-color:#477fb6;color:#a9d3ff}
+.image-upload-area small{color:#8ea9c7}
+.editor-fields label{color:#b4c9e2}
+.editor-fields input:not([type=checkbox]),.editor-fields textarea{background:#071a30;border-color:#315579;color:#f2f7ff}
+.editor-fields input:focus,.editor-fields textarea:focus,.analytics-range select:focus{border-color:#58a9ff}
+.stock-check input{accent-color:#4b9fff}
+.admin-error{background:#3a202d;color:#ffc2cf;border-color:#87465c}
+.admin-login-wrap>small{color:#79baff}
+.admin-login-wrap .login{background:#0d2340;border-color:#28517b}
+.admin-login-wrap .login input{background:#071a30;border-color:#315579;color:#f2f7ff}
+.admin-login-wrap .login label{color:#c1d2e7}
+.admin-login-wrap .login small{color:#91a9c6}
+.admin-shell:has(.admin-login-wrap){background:radial-gradient(ellipse at top,#12365c 0%,#071426 65%)}
+.order-full{background:linear-gradient(145deg,#102b4a,#0a1d34);border-color:#28517b}
+.order-head{border-color:#24466a}
+.order-head h3,.order-items h4,.order-item b,.order-item strong{color:#edf5ff}
+.order-head small,.order-customer small,.order-bottom small{color:#8eaaca}
+.order-total,.order-item strong{color:#82bdff}
+.order-customer{background:#0d2340}
+.order-customer b{color:#dceaff}
+.order-item-list{border-color:#285078}
+.order-item{border-color:#23466a}
+.order-item small{color:#9db6d3}
+.order-bottom{background:#081a30;border-color:#24466a}
+.order-bottom select{background:#102c4b;color:#eff6ff;border-color:#396b9e}
+.status-text{color:#8fc4ff}
+.analytics-range{color:#b3c8e0}
+.analytics-range select{background:#102c4b;color:#eff6ff;border-color:#396b9e}
+.finance-cards article{background:linear-gradient(145deg,#12345a,#0b203a);border-color:#28517b}
+.finance-cards small{color:#a4bddb}
+.finance-cards b{color:#82bdff}
+.finance-cards span{color:#91a9c6}
+.finance-panel{background:#0d2340;border-color:#28517b}
+.finance-panel h3{color:#edf5ff}
+.finance-line{border-color:#23466a;color:#b3c8e0}
+.finance-line b{color:#e5efff}
+.finance-line.highlight{background:#15375b;color:#a9d2ff}
+.finance-line.highlight b{color:#8fc4ff}
+.bar-row{color:#a9bfd9}
+.bar-row>div{background:#1a3b5e}
+.bar-row i{background:linear-gradient(90deg,#2878c7,#79bdff)}
+.bar-row b{color:#b8d9ff}
+.finance-warning{background:#3b2c20;border-color:#8a683c;color:#f0d19a}
+.finance-note{background:#103638;border-color:#28736c;color:#a9e5d9}
+.finance-foot,.finance-muted{color:#8da6c4}
+.admin-tabs button:focus-visible,.side-link:focus-visible,.top-logout:focus-visible{outline:2px solid #69b4ff;outline-offset:2px}
+@media(max-width:520px){.admin-tabs{background:#071426}.admin-sidebar{background:#091a31;border-color:#18365b}}
