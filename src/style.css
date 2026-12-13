@@ -301,3 +301,6 @@ footer .contact-help b{color:#25D366;white-space:nowrap}
  .order-head-right{align-items:flex-end;max-width:54%}
  .payment-status{font-size:8px;padding:7px 8px}
 }
+
+/* Payment number shown below cart total */
+.cart-payment-info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;padding:14px 15px;border:1px solid #806a40;border-radius:8px;background:#1a241b;color:#d9d2c1;font-size:12px}.cart-payment-info strong{font-size:17px;letter-spacing:1px;color:var(--gold)}
