@@ -261,3 +261,43 @@ footer .contact-help b{color:#25D366;white-space:nowrap}
 @media(max-width:520px){
   #order .payment-check{padding:15px 14px;gap:12px;font-size:13px}
 }
+
+
+/* Distinct admin payment-reported order section */
+.payment-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.payment-summary-card{position:relative;overflow:hidden;padding:18px 20px;border:1px solid #28517b;border-radius:12px;background:linear-gradient(135deg,#102b4a,#0b1d34);box-shadow:0 10px 24px rgba(0,0,0,.16)}
+.payment-summary-card:after{content:"";position:absolute;width:110px;height:110px;right:-35px;top:-48px;border-radius:50%;background:rgba(75,159,255,.10)}
+.payment-summary-card small{display:block;font-size:9px;letter-spacing:1.2px;color:#a9bfd9;line-height:1.5}
+.payment-summary-card b{display:block;margin:8px 0 3px;font:32px Georgia;color:#8fc4ff}
+.payment-summary-card span{font-size:10px;color:#91a9c6}
+.payment-summary-card.is-reported{border-color:#287c69;background:linear-gradient(135deg,#103c3a,#0b2630)}
+.payment-summary-card.is-reported:after{background:rgba(57,211,166,.13)}
+.payment-summary-card.is-reported b{color:#68e0b6}
+.payment-summary-card.is-reported small{color:#a8e5d2}
+.payment-summary-card.is-unreported{border-color:#6a587c;background:linear-gradient(135deg,#29233f,#111d35)}
+.payment-summary-card.is-unreported b{color:#c5b2ff}
+.payment-filter{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 18px;padding:7px;border:1px solid #1e4168;border-radius:10px;background:#091b31}
+.payment-filter button{display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid transparent;border-radius:7px;background:transparent;color:#a9bfd9;font-size:11px;cursor:pointer;transition:.18s}
+.payment-filter button span{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:20px;background:#19395b;color:#b8d9ff;font-size:10px}
+.payment-filter button.active{background:#143b5e;border-color:#3477b4;color:#eaf5ff}
+.payment-filter button[data-payment-filter="reported"].active{background:#12463f;border-color:#2b9b7e;color:#aaf1d8}
+.payment-filter button[data-payment-filter="reported"].active span{background:#1b6958;color:#d5fff0}
+.payment-status{display:inline-flex;align-items:center;justify-content:center;max-width:230px;padding:8px 11px;border:1px solid;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:.35px;text-align:center;line-height:1.4}
+.payment-status.reported{color:#8df0cb;background:rgba(26,137,103,.18);border-color:#278d70;box-shadow:0 0 18px rgba(39,180,137,.08)}
+.payment-status.unreported{color:#c1cde0;background:rgba(105,124,150,.12);border-color:#425c7b}
+.order-head-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.payment-reported-order{border-color:#287c69;box-shadow:inset 3px 0 #35bd91,0 10px 24px rgba(0,0,0,.12)}
+.payment-reported-order .order-head{background:linear-gradient(90deg,rgba(22,111,87,.18),transparent 75%)}
+.payment-reported-order .order-total{color:#75e0bb}
+.payment-unreported-order{border-color:#294765}
+.payment-admin-note{margin:14px 2px;color:#9ab0ca;font-size:10px;line-height:1.7}
+@media(max-width:600px){
+ .payment-summary{gap:8px}
+ .payment-summary-card{padding:14px 12px}
+ .payment-summary-card small{font-size:8px}
+ .payment-summary-card b{font-size:27px}
+ .payment-filter{gap:5px;padding:5px}
+ .payment-filter button{flex:1;justify-content:center;padding:10px 7px;font-size:10px}
+ .order-head-right{align-items:flex-end;max-width:54%}
+ .payment-status{font-size:8px;padding:7px 8px}
+}
