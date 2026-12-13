@@ -7,7 +7,7 @@ let products=[],cart=JSON.parse(localStorage.getItem('udug-cart')||'{}'),cat='Dh
 const app=$('#app');
 function total(){return products.reduce((n,p)=>n+(cart[p.id]||0)*Number(p.price),0)}
 function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
-function save(){localStorage.setItem('udug-cart',JSON.stringify(cart));home()}
+function save(){localStorage.setItem('udug-cart',JSON.stringify(cart));let bag=$('#bag');if(bag)bag.innerHTML='Bag <b>'+count()+'</b>'}
 function toast(s){let t=$('#toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}
 async function adminApi(action,payload={}){const res=await fetch(url+'/functions/v1/udug-admin',{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({action,token:adminToken,...payload})});const data=await res.json().catch(()=>({}));if(!res.ok)return {error:data.error||'Admin request failed.'};return data}
 async function adminSignIn(form){const result=await adminApi('login',{identifier:form.elements.identifier.value.trim(),phone:form.elements.phone.value.trim()});if(result.error)return result;adminToken=result.token;sessionStorage.setItem('udug-admin-token',adminToken);user=result.admin;return {data:result.admin};}
@@ -22,7 +22,7 @@ function home(){let cats=['Dhammaan',...new Set(products.map(p=>p.category))],it
 '<div id="toast"></div><div id="shade"></div><aside id="drawer"><div class="drawhead"><h2>Cart-kaaga</h2><button id="close">×</button></div><div id="cartbody"></div></aside>';
 $('#search').oninput=e=>{search=e.target.value;let pos=scrollY;home();scrollTo(0,pos);$('#search').focus()};
 document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;home()});
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{let id=b.dataset.add;cart[id]=(cart[id]||0)+1;save();openCart()});
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{let id=b.dataset.add;cart[id]=(cart[id]||0)+1;save();toast('Alaabta cartiga waa lagu daray. Waad sii wadan kartaa dukaamaysiga.');b.textContent='✓ Waa lagu daray';setTimeout(()=>{if(b.isConnected)b.textContent='+ Ku dar'},1400)});
 $('#bag').onclick=openCart;$('#close').onclick=closeCart;$('#shade').onclick=closeCart;
 $('#avatarBtn').onclick=()=>$('#avatarMenu').classList.toggle('open');
 $('#avatarLogin').onsubmit=async e=>{e.preventDefault();if(!db)return toast('Database lama xirin.');let btn=e.target.querySelector('button');btn.disabled=true;btn.textContent='Waa la hubinayaa...';let result=await adminSignIn(e.target);btn.disabled=false;btn.textContent='Gal dashboard-ka';if(result.error)return toast(result.error);user=result.data;$('#avatarMenu').classList.remove('open');location.hash='#admin';adminPage();};
