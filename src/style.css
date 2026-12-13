@@ -97,3 +97,21 @@
 .finance-foot,.finance-muted{color:#7f8c7c;font-size:10px;line-height:1.7;margin:12px 2px}
 @media(max-width:800px){.finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-grid{grid-template-columns:1fr}.analytics-range{width:100%;justify-content:space-between}}
 @media(max-width:520px){.admin-tabs{gap:5px}.admin-tabs button{flex:1;min-width:0}.admin-tabs #analyticsTab{padding:10px 8px;font-size:10px}.finance-cards{gap:8px}.finance-cards article{padding:13px 11px}.finance-cards b{font-size:19px}.finance-cards span{font-size:8px}.finance-panel{padding:14px}.bar-row{grid-template-columns:55px minmax(30px,1fr) 82px;gap:8px}.analytics-range select{max-width:65%}}
+
+
+/* Clear, high-contrast WhatsApp brand treatment */
+.whatsapp-svg{
+  width:23px;height:23px;flex:0 0 23px;display:inline-block;vertical-align:middle;
+  box-sizing:border-box;padding:3px;border-radius:50%;
+  background:#25D366;color:#fff;stroke:#fff;stroke-width:2.15;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 2px 5px rgba(37,211,102,.28));
+}
+footer a:has(.whatsapp-svg),.whatsapp-link,.whatsapp-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  color:#fff!important;font-weight:600;
+}
+footer a:has(.whatsapp-svg){padding:10px 15px;border:1px solid rgba(37,211,102,.45);border-radius:999px;background:rgba(37,211,102,.10)}
+.strip .whatsapp-svg{width:21px;height:21px;flex-basis:21px;padding:3px;margin:0 5px;vertical-align:middle}
+.goldbtn:has(.whatsapp-svg){display:inline-flex;align-items:center;gap:10px}
+@media(max-width:520px){.whatsapp-svg{width:22px;height:22px;flex-basis:22px}.strip .whatsapp-svg{width:19px;height:19px;flex-basis:19px}}
