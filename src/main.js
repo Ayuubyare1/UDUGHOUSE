@@ -45,8 +45,9 @@ function editProduct(p){let imageUrl=p.image_url||'';$('#editor').innerHTML='<fo
 function ordersTab(os){
  const statusLabel={new:'Cusub',confirmed:'La xaqiijiyey',delivered:'La geeyey',cancelled:'La joojiyey'};
  let filter='reported';
+ const isReported=o=>o.payment_reported===true||o.payment_reported==='true'||o.payment_reported===1;
  const render=()=>{
-  const reported=os.filter(o=>o.payment_reported===true),unreported=os.filter(o=>o.payment_reported!==true);
+  const reported=os.filter(isReported),unreported=os.filter(o=>!isReported(o));
   const shown=filter==='reported'?reported:filter==='unreported'?unreported:os;
   const cards=shown.map(o=>{
    let items=o.items||o.order_items||[];
