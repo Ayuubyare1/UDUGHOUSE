@@ -10,13 +10,18 @@ Premium Somali storefront built with Vite and Supabase.
 - Admin login for the configured owner email only
 - Admin product management and order status management
 
-## Netlify
+## Cloudflare Pages
 Build command: `npm run build`
-Publish directory: `dist`
+Build output directory: `dist`
+Production branch: `main`
 
-Set these environment variables in Netlify:
+Set these environment variables in Cloudflare Pages for both production and preview:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY` (the Supabase publishable key)
+
+## Netlify (legacy)
+Build command: `npm run build`
+Publish directory: `dist`
 
 ## Admin
 The owner must create/confirm the Supabase Auth user for `cadeayuub310@gmail.com` in the Supabase dashboard. The site deliberately has no public admin registration or default password. Row Level Security restricts product/order management to that exact authenticated email.
