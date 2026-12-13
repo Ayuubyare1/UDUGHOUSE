@@ -329,3 +329,44 @@ footer .contact-help b{color:#25D366;white-space:nowrap}
 .owner-socials a:hover{transform:translateY(-2px);border-color:#d6b66d}
 .owner-card-foot{display:flex;justify-content:space-between;gap:10px;margin-top:17px;padding-top:12px;border-top:1px solid rgba(211,180,111,.17);color:#8d9b89;font-size:7px;font-weight:700;letter-spacing:1.4px}
 @media(max-width:520px){.owner-card{margin:25px auto 22px;padding:19px 17px 15px;border-radius:16px}.owner-identity{gap:12px}.owner-avatar{width:51px;height:51px;flex-basis:51px}.owner-identity h3{font-size:18px}.owner-identity h3 em{font-size:13px}.owner-social{gap:5px;font-size:9px;padding:8px 4px}.owner-card-foot{font-size:6px;letter-spacing:1px}}
+
+
+/* Footer layout: keep the owner card centered and fully visible */
+footer#contact{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  width:100%;
+  box-sizing:border-box;
+  padding:58px 20px 30px;
+  text-align:center;
+}
+footer#contact> b,
+footer#contact>p,
+footer#contact>.whatsapp-link,
+footer#contact>small{
+  display:block;
+  width:min(100%,720px);
+  margin:0;
+  text-align:center;
+}
+footer#contact>.owner-card{
+  display:block;
+  flex:0 1 440px;
+  width:min(100%,440px);
+  max-width:440px;
+  box-sizing:border-box;
+  margin:12px auto 8px;
+  align-self:center;
+}
+footer#contact>.owner-card .owner-socials{display:grid}
+footer#contact>.owner-card .owner-social{display:flex}
+footer#contact>.owner-card .owner-card-foot{display:flex}
+footer#contact>small{margin-top:8px}
+@media(max-width:520px){
+  footer#contact{padding:42px 16px 24px;gap:12px}
+  footer#contact>.owner-card{width:100%;max-width:440px;margin:10px auto 6px;padding:19px 17px 15px}
+  footer#contact>.owner-card .owner-socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
