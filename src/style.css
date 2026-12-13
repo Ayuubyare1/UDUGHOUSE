@@ -304,3 +304,28 @@ footer .contact-help b{color:#25D366;white-space:nowrap}
 
 /* Payment number shown below cart total */
 .cart-payment-info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;padding:14px 15px;border:1px solid #806a40;border-radius:8px;background:#1a241b;color:#d9d2c1;font-size:12px}.cart-payment-info strong{font-size:17px;letter-spacing:1px;color:var(--gold)}
+
+/* Premium owner contact card */
+.owner-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,440px);margin:30px auto 26px;padding:23px 24px 17px;border:1px solid rgba(211,180,111,.48);border-radius:19px;background:radial-gradient(ellipse at 90% 0%,rgba(196,159,86,.17),transparent 42%),linear-gradient(145deg,#17251c 0%,#0b130e 58%,#111b14 100%);box-shadow:0 18px 48px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.07);text-align:left}
+.owner-card:before{content:"";position:absolute;z-index:-1;inset:7px;border:1px solid rgba(214,183,119,.13);border-radius:13px;pointer-events:none}
+.owner-card-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid rgba(211,180,111,.2)}
+.owner-kicker{color:#c9ad75;font-size:8px;font-weight:800;letter-spacing:2.1px}
+.owner-crown{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(214,183,119,.4);border-radius:50%;color:#e4c98f;font-size:14px}
+.owner-identity{display:flex;align-items:center;gap:15px;padding:20px 0 18px}
+.owner-avatar{display:grid;place-items:center;flex:0 0 58px;width:58px;height:58px;border:1px solid #b99a5b;border-radius:50%;background:radial-gradient(circle at 35% 25%,#536347,#17251b 70%);box-shadow:0 0 0 5px rgba(207,174,105,.08),inset 0 1px rgba(255,255,255,.16);color:#f1d99f;font:28px Georgia,serif}
+.owner-identity>div>small{color:#9eaa98;font-size:8px;letter-spacing:1.6px}
+.owner-identity h3{margin:5px 0 4px;color:#f4eddd;font:21px Georgia,serif;letter-spacing:.1px}
+.owner-identity h3 em{color:#d6b66d;font-size:15px;font-style:normal}
+.owner-identity p{margin:0;color:#aeb8a8;font-size:10px;line-height:1.6}
+.owner-socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.owner-social{display:flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:8px 7px;border:1px solid rgba(213,187,132,.25);border-radius:10px;background:rgba(255,255,255,.035);color:#e9e4d8;font-size:10px;font-weight:700;letter-spacing:.2px;transition:transform .2s,border-color .2s,background .2s}
+.owner-social svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.owner-social.facebook svg{fill:currentColor;stroke:none}
+.owner-social.x-social svg{stroke-width:2.1}
+.owner-social.whatsapp{border-color:rgba(37,211,102,.45);background:rgba(37,211,102,.1);color:#c9f6d8;text-decoration:none}
+.owner-social.whatsapp svg{padding:2px;border-radius:50%;background:#25d366;color:white;stroke:white}
+.owner-social.facebook{border-color:rgba(92,151,230,.4);background:rgba(49,105,180,.12);color:#b8d5ff}
+.owner-social.x-social{border-color:rgba(205,205,205,.25);background:rgba(255,255,255,.06);color:#f1f1ed}
+.owner-socials a:hover{transform:translateY(-2px);border-color:#d6b66d}
+.owner-card-foot{display:flex;justify-content:space-between;gap:10px;margin-top:17px;padding-top:12px;border-top:1px solid rgba(211,180,111,.17);color:#8d9b89;font-size:7px;font-weight:700;letter-spacing:1.4px}
+@media(max-width:520px){.owner-card{margin:25px auto 22px;padding:19px 17px 15px;border-radius:16px}.owner-identity{gap:12px}.owner-avatar{width:51px;height:51px;flex-basis:51px}.owner-identity h3{font-size:18px}.owner-identity h3 em{font-size:13px}.owner-social{gap:5px;font-size:9px;padding:8px 4px}.owner-card-foot{font-size:6px;letter-spacing:1px}}
