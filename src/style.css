@@ -436,3 +436,48 @@ footer#contact>small{margin-top:8px}
 @media(prefers-reduced-motion:reduce){
   .hero>.owner-card{transition:none}
 }
+
+
+/* Blend owner profile with the emerald hero background */
+.hero>.owner-card{
+  background:
+    radial-gradient(ellipse at 88% 12%,rgba(0,255,112,.20),transparent 48%),
+    radial-gradient(ellipse at 8% 100%,rgba(0,116,58,.22),transparent 55%),
+    linear-gradient(135deg,rgba(3,20,11,.56),rgba(5,31,17,.42) 55%,rgba(1,14,8,.58));
+  border:1px solid rgba(116,232,155,.48);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+  box-shadow:0 22px 55px rgba(0,0,0,.34),0 0 28px rgba(0,255,112,.13),inset 0 1px rgba(222,255,231,.15);
+}
+.hero>.owner-card:before{
+  border-color:rgba(105,221,145,.20);
+}
+.hero>.owner-card:after{
+  border-color:rgba(0,255,112,.20);
+  box-shadow:0 0 0 15px rgba(0,255,112,.045),0 0 0 30px rgba(0,255,112,.025),0 0 42px rgba(0,255,112,.12);
+}
+.hero>.owner-card .owner-card-top{
+  border-bottom-color:rgba(108,223,147,.24);
+}
+.hero>.owner-card .owner-card-foot{
+  border-top-color:rgba(108,223,147,.20);
+}
+.hero>.owner-card .owner-social{
+  background:rgba(2,18,10,.36);
+  border-color:rgba(130,226,158,.25);
+}
+.hero>.owner-card .owner-social.whatsapp{
+  background:rgba(0,170,76,.23);
+  border-color:rgba(37,211,102,.55);
+}
+.hero>.owner-card .owner-social.facebook{
+  background:rgba(17,76,137,.32);
+  border-color:rgba(92,151,230,.48);
+}
+.hero>.owner-card .owner-social.x-social{
+  background:rgba(7,17,11,.45);
+  border-color:rgba(205,230,211,.25);
+}
+.hero>.owner-card:hover{
+  box-shadow:0 27px 64px rgba(0,0,0,.39),0 0 36px rgba(0,255,112,.18),inset 0 1px rgba(222,255,231,.18);
+}
