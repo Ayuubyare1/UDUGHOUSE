@@ -60,3 +60,9 @@
  .top-logout{padding:8px;font-size:9px}
  .admin-top h1{font-size:22px}
 }
+
+/* WhatsApp brand icon styling */
+.whatsapp-svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto;vertical-align:middle}
+.whatsapp-link{display:inline-flex;align-items:center;gap:9px;color:var(--gold)!important;font-size:12px}
+.whatsapp-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.strip .whatsapp-svg{width:15px;height:15px;margin:0 3px}
