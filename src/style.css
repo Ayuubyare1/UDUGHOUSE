@@ -214,3 +214,5 @@ footer .contact-help b{color:#25D366;white-space:nowrap}
 .finance-foot,.finance-muted{color:#8da6c4}
 .admin-tabs button:focus-visible,.side-link:focus-visible,.top-logout:focus-visible{outline:2px solid #69b4ff;outline-offset:2px}
 @media(max-width:520px){.admin-tabs{background:#071426}.admin-sidebar{background:#091a31;border-color:#18365b}}
+
+.grid article>.current-price-label{display:block;margin-top:8px;color:#a4a69b;letter-spacing:1px;font-size:9px}
