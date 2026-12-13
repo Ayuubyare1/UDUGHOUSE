@@ -481,3 +481,51 @@ footer#contact>small{margin-top:8px}
 .hero>.owner-card:hover{
   box-shadow:0 27px 64px rgba(0,0,0,.39),0 0 36px rgba(0,255,112,.18),inset 0 1px rgba(222,255,231,.18);
 }
+
+
+/* Separate contact panel and compact standalone footer */
+.contact-section{
+  width:100%;
+  box-sizing:border-box;
+  padding:42px 7vw;
+  border-top:1px solid rgba(205,177,112,.18);
+  background:linear-gradient(110deg,rgba(0,48,25,.55),rgba(2,17,10,.88));
+}
+.contact-inner{
+  width:min(100%,1120px);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+}
+.contact-inner>div{max-width:600px}
+.contact-inner>div>small{color:#d9b966;font-size:9px;font-weight:800;letter-spacing:2px}
+.contact-inner h2{margin:7px 0;color:#f4eddd;font:clamp(25px,3vw,38px) Georgia,serif}
+.contact-inner h2 em{color:#e3bd62}
+.contact-inner p{margin:0;color:#b7c4b9;font-size:13px;line-height:1.7}
+.contact-inner .whatsapp-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;padding:13px 18px;border:1px solid rgba(37,211,102,.55);border-radius:9px;background:rgba(0,145,65,.2);color:#d9ffe5;text-decoration:none;font-size:12px;font-weight:700;transition:transform .2s,background .2s}
+.contact-inner .whatsapp-link:hover{transform:translateY(-2px);background:rgba(0,165,75,.3)}
+.contact-inner .whatsapp-svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.site-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  width:100%;
+  box-sizing:border-box;
+  min-height:68px;
+  padding:18px 7vw;
+  border-top:1px solid rgba(205,177,112,.13);
+  background:#030906;
+  color:#849487;
+}
+.site-footer .footer-brand{color:#e1c477;text-decoration:none;font:17px Georgia,serif;letter-spacing:2px}
+.site-footer>span{font-size:8px;font-weight:700;letter-spacing:2px;color:#9aaa9d}
+.site-footer>small{font-size:10px;color:#77867a}
+@media(max-width:650px){
+ .contact-section{padding:32px 6vw}
+ .contact-inner{align-items:flex-start;flex-direction:column;gap:20px}
+ .contact-inner p{font-size:12px}
+ .site-footer{min-height:unset;flex-direction:column;gap:8px;padding:20px 16px;text-align:center}
+}
