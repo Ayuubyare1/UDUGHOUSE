@@ -96,27 +96,17 @@ async function analyticsTab(os){
   const months=Object.entries(monthMap).slice(-6),max=Math.max(1,...months.map(x=>x[1]));
   $('#financeContent').innerHTML=
    '<div class="finance-cards">'+
-   '<article><small>WADARTA IIBKA LA GEYEYEY</small><b>'+money(revenue)+'</b><span>Qiimaha iibka × tirada xabbaha</span></article>'+
-   '<article><small>KHARASHKA ALAABTA</small><b>'+money(cost)+'</b><span>Original Price × Quantity</span></article>'+
-   '<article><small>FAA’IIDADA</small><b>'+money(profit)+'</b><span>(Current Price − Original Price) × Quantity</span></article>'+
+   '<article><small>WADARTA IIBKA LA GEYEYEY</small><b>'+money(revenue)+'</b></article>'+
+   '<article><small>KHARASHKA ALAABTA</small><b>'+money(cost)+'</b></article>'+
+   '<article><small>FAA’IIDADA</small><b>'+money(profit)+'</b></article>'+
    '<article><small>TIRADA XABBaha LA IIBIYEY</small><b>'+totalQty+'</b><span>'+sold.length+' dalab oo la geeyey</span></article></div>'+
-   '<div class="finance-grid"><section class="finance-panel"><h3>Habka xisaabinta</h3>'+
-   '<div class="finance-line"><span>Wadarta iibka</span><b>'+money(revenue)+'</b></div>'+
-   '<div class="finance-line"><span>Wadarta kharashka</span><b>− '+money(cost)+'</b></div>'+
-   '<div class="finance-line highlight"><span>Faa’iidada la xisaabiyey</span><b>'+money(profit)+'</b></div>'+
-   '<div class="finance-line"><span>Dalabyada sugaya</span><b>'+pending.length+'</b></div>'+
-   '<div class="finance-line"><span>Qiimaha dalabyada sugaya</span><b>'+money(pendingValue)+'</b></div></section>'+
-   '<section class="finance-panel"><h3>Tusaale xisaab</h3>'+
-   '<p>2 xabo × $5 halkii xabo = <b>$10 iib</b>.</p>'+
-   '<p>Haddii Original Price-ku yahay $3: 2 × $3 = $6 kharash.</p>'+
-   '<p>Faa’iido: $10 − $6 = <b>$4</b>.</p></section></div>'+
    '<section class="finance-panel finance-chart"><h3>Iibka bil kasta</h3>'+
    (months.length?months.map(([m,v])=>'<div class="bar-row"><span>'+safe(m)+'</span><div><i style="width:'+Math.max(2,v/max*100)+'%\"></i></div><b>'+money(v)+'</b></div>').join(''):'<p class="finance-muted">Weli iib la geeyey ma jiro muddadan.</p>')+'</section>'+
    '<section class="finance-panel finance-product-breakdown"><h3>Faa’iidada alaab kasta</h3><div class="product-table"><table><thead><tr><th>ALAABTA</th><th>TIRADA</th><th>ORIGINAL / XABO</th><th>CURRENT / XABO</th><th>WADARTA IIBKA</th><th>KHARASHKA</th><th>FAA’IIDADA</th></tr></thead><tbody>'+
    (rows.length?rows.map(r=>'<tr><td><b>'+safe(r.name)+'</b></td><td>'+r.quantity+'</td><td>'+ (r.missingCost?'Lama hayo':money(r.cost))+'</td><td>'+money(r.price)+'</td><td>'+money(r.revenue)+'</td><td>'+ (r.missingCost?'Lama hayo':money(r.totalCost))+'</td><td>'+(r.missingCost?'Lama xisaabin':money(r.profit))+'</td></tr>').join(''):'<tr><td colspan="7">Weli alaab la geeyey ma jirto muddadan.</td></tr>')+
    '</tbody></table></div></section>'+
-   (unknown.length?'<div class="finance-warning">Fiiro gaar ah: '+unknown.length+' xabbo oo ku jira dalabyada la geeyey ma laha Original Price la kaydiyey. Faa’iidada guud waa qayb ahaan oo keliya; alaabtaas kharashkeeda waa in xogteeda laga helo si xisaabtu u dhamaystirnaato.</div>':'<div class="finance-note">Xisaabtu waxay ku salaysan tahay qiimaha halkii xabo iyo tirada xabbaha dalabyada la geeyey.</div>')+
-   '<div class="finance-foot">Dalabyada cusub, kuwa la xaqiijiyey iyo kuwa la joojiyey laguma darin iibka la dhammeeyey. Kharashyada kale sida gaadiidka ama kirada kuma jiraan faa’iidada.</div>';
+   (unknown.length?'<div class="finance-warning">Fiiro gaar ah: '+unknown.length+' xabbo oo ku jira dalabyada la geeyey ma laha Original Price la kaydiyey. Faa’iidada guud waa qayb ahaan oo keliya; alaabtaas kharashkeeda waa in xogteeda laga helo si xisaabtu u dhamaystirnaato.</div>':'')+
+   '';
  };
  $('#financeRange').onchange=render;render();
 }
