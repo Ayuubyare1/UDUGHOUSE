@@ -592,3 +592,8 @@ footer#contact>small{margin-top:8px}
 .order-filter-block .payment-filter button[data-order-status="delivered"].active,.order-filter-block .payment-filter button[data-payment-filter="reported"].active{background:#15803d!important;border-color:#86efac!important;color:#fff!important}
 .order-filter-block .payment-filter button[data-order-status="cancelled"].active,.order-filter-block .payment-filter button[data-payment-filter="unreported"].active{background:#b91c1c!important;border-color:#fca5a5!important;color:#fff!important}
 .order-filter-block .payment-filter button.active span{background:rgba(0,0,0,.22)!important;color:#fff!important}
+
+/* Website visitor analytics cards */
+.admin-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.admin-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.admin-metrics{grid-template-columns:1fr 1fr}.admin-tabs{overflow-x:auto;white-space:nowrap}}
