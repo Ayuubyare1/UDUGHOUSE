@@ -564,3 +564,14 @@ footer#contact>small{margin-top:8px}
  .order-summary .order-date{font-size:9px}
  .order-details{padding:3px 10px 12px}
 }
+
+
+/* Strong visible selection for current order filters */
+.order-filter-block{margin:12px 0 10px}
+.order-filter-block>b{margin:0 0 6px;color:#d9c27d;font-size:10px;letter-spacing:.45px}
+.order-filter-block .payment-filter{margin:0;padding:5px;gap:6px}
+.order-filter-block .payment-filter button{min-height:38px;padding:8px 12px;border:1px solid rgba(143,169,148,.2);color:#aebdb1;background:rgba(7,20,13,.55)}
+.order-filter-block .payment-filter button.active{background:linear-gradient(135deg,#e4cb80,#b18d43);border-color:#f3dda0;color:#102016;font-weight:900;box-shadow:0 0 0 2px rgba(224,192,111,.2),0 5px 16px rgba(0,0,0,.22)}
+.order-filter-block .payment-filter button.active span{background:rgba(12,34,21,.16);color:#102016;font-weight:900}
+.order-detail-top{display:flex;justify-content:flex-end;padding:10px 0 3px}
+@media(max-width:650px){.order-filter-block .payment-filter button{flex:1 1 auto;min-height:36px;padding:8px 10px}}
