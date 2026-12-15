@@ -63,11 +63,58 @@ function ordersTab(os){
 }
 async function analyticsTab(os){
  const body=$('#tabbody');
- body.innerHTML='<div class="section-head"><div><h2>Falanqaynta dhaqaalaha</h2><p>La soco iibka, kharashka, faa’iidada iyo qiimo-dhimista.</p></div><label class="analytics-range">Muddada <select id="financeRange"><option value="30">30-kii maalmood</option><option value="7">7-dii maalmood</option><option value="90">90-kii maalmood</option><option value="all">Dhammaan waqtiga</option></select></label></div><div id="financeContent"></div>';
- const render=()=>{const range=$('#financeRange').value,now=Date.now(),start=range==='all'?0:now-Number(range)*86400000,orders=os.filter(o=>new Date(o.created_at).getTime()>=start),valid=orders.filter(o=>o.status!=='cancelled'),delivered=valid.filter(o=>o.status==='delivered'),pending=valid.filter(o=>o.status==='new'||o.status==='confirmed'),sum=arr=>arr.reduce((n,o)=>n+Number(o.total||0),0),sales=sum(valid),received=sum(delivered),expected=sum(pending),discount=valid.reduce((n,o)=>n+(o.items||[]).reduce((a,it)=>a+Number(it.discount_per_unit||0)*Number(it.quantity||0),0),0),deliveredItems=delivered.flatMap(o=>o.items||[]),unknown=deliveredItems.filter(it=>it.original_unit_cost==null),known=deliveredItems.filter(it=>it.original_unit_cost!=null),cost=known.reduce((n,it)=>n+Number(it.original_unit_cost||0)*Number(it.quantity||0),0),knownRevenue=known.reduce((n,it)=>n+Number(it.unit_price||0)*Number(it.quantity||0),0),profit=knownRevenue-cost,qty=valid.reduce((n,o)=>n+(o.items||[]).reduce((a,it)=>a+Number(it.quantity||0),0),0),avg=valid.length?sales/valid.length:0;
- const monthMap={};valid.forEach(o=>{const d=new Date(o.created_at),key=d.toLocaleDateString('en-US',{month:'short',year:'2-digit'});monthMap[key]=(monthMap[key]||0)+Number(o.total||0)});const months=Object.entries(monthMap).slice(-6),max=Math.max(1,...months.map(x=>x[1]));
- $('#financeContent').innerHTML='<div class="finance-cards"><article><small>WADARTA IIBKA</small><b>'+money(sales)+'</b><span>Dalabyada aan la joojin</span></article><article><small>LACAGTA LA HELAY</small><b>'+money(received)+'</b><span>Dalabyada la geeyey</span></article><article><small>LACAGTA LA FILAYO</small><b>'+money(expected)+'</b><span>Dalabyada cusub & la xaqiijiyey</span></article><article><small>FAA’IIDADA LA XISAABIYAY</small><b>'+money(profit)+'</b><span>Kaliya dalabyada la geeyey ee cost-koodu jiro</span></article></div><div class="finance-grid"><section class="finance-panel"><h3>Faahfaahinta dakhliga</h3><div class="finance-line"><span>Iibka guud</span><b>'+money(sales)+'</b></div><div class="finance-line"><span>Qiimo-dhimis la bixiyey</span><b>− '+money(discount)+'</b></div><div class="finance-line"><span>Lacag la helay</span><b>'+money(received)+'</b></div><div class="finance-line"><span>Lacag wali la sugayo</span><b>'+money(expected)+'</b></div><div class="finance-line"><span>Celceliska dalab kasta</span><b>'+money(avg)+'</b></div></section><section class="finance-panel"><h3>Kharashka & faa’iidada</h3><div class="finance-line"><span>Kharashka alaabta la geeyey</span><b>'+money(cost)+'</b></div><div class="finance-line"><span>Iibka alaabta cost-keeda la hayo</span><b>'+money(knownRevenue)+'</b></div><div class="finance-line highlight"><span>Faa’iidada la xisaabiyey</span><b>'+money(profit)+'</b></div><div class="finance-line"><span>Dalabyada la geeyey</span><b>'+delivered.length+'</b></div><div class="finance-line"><span>Tirada xabbadaha la iibiyey</span><b>'+qty+'</b></div></section></div><section class="finance-panel finance-chart"><h3>Iibka bil kasta</h3>'+(months.length?months.map(([m,v])=>'<div class="bar-row"><span>'+safe(m)+'</span><div><i style="width:'+Math.max(2,v/max*100)+'%"></i></div><b>'+money(v)+'</b></div>').join(''):'<p class="finance-muted">Weli xog iib ah ma jirto muddadan.</p>')+'</section>'+(unknown.length?'<div class="finance-warning">Fiiro gaar ah: '+unknown.length+' alaab oo ku jira dalabyo hore ma laha kaydka qiimaha iibsigooda (Original Price). Sidaas darteed faa’iidada guud si sax ah looma xaqiijin karo ilaa xogtaas la helo. Dalabyada cusub wixii hadda ka dambeeya waxay kaydinayaan cost-ka xilliga iibka.</div>':'<div class="finance-note">Xogta kharashka alaabta ee dalabyada la geeyey muddadan waa la heli karaa.</div>')+'<div class="finance-foot">Dalabyada la joojiyey laguma darin iibka. Faa’iidada waxaa lagu xisaabiyaa dalabyada la geeyey oo keliya; kharashyada kale sida gaadiidka ama kirada kuma jiraan.</div>';
- };$('#financeRange').onchange=render;render();
+ body.innerHTML='<div class="section-head"><div><h2>Falanqaynta faa’iidada</h2><p>Qiimaha halkii xabo × tirada la iibiyey.</p></div><label class="analytics-range">Muddada <select id="financeRange"><option value="30">30-kii maalmood</option><option value="7">7-dii maalmood</option><option value="90">90-kii maalmood</option><option value="all">Dhammaan waqtiga</option></select></label></div><div id="financeContent"></div>';
+ const render=()=>{
+  const range=$('#financeRange').value,now=Date.now(),start=range==='all'?0:now-Number(range)*86400000;
+  const inRange=os.filter(o=>{const t=new Date(o.created_at).getTime();return Number.isFinite(t)&&t>=start;});
+  const sold=inRange.filter(o=>o.status==='delivered');
+  const pending=inRange.filter(o=>o.status==='new'||o.status==='confirmed');
+  const soldItems=sold.flatMap(o=>o.items||o.order_items||[]);
+  const totalQty=soldItems.reduce((n,it)=>n+Math.max(0,Number(it.quantity)||0),0);
+  const revenue=soldItems.reduce((n,it)=>n+Math.max(0,Number(it.unit_price)||0)*Math.max(0,Number(it.quantity)||0),0);
+  const unknown=soldItems.filter(it=>it.original_unit_cost==null||it.original_unit_cost==='');
+  const known=soldItems.filter(it=>it.original_unit_cost!=null&&it.original_unit_cost!=='');
+  const cost=known.reduce((n,it)=>n+Math.max(0,Number(it.original_unit_cost)||0)*Math.max(0,Number(it.quantity)||0),0);
+  const knownRevenue=known.reduce((n,it)=>n+Math.max(0,Number(it.unit_price)||0)*Math.max(0,Number(it.quantity)||0),0);
+  const profit=knownRevenue-cost;
+  const pendingValue=pending.reduce((n,o)=>n+Math.max(0,Number(o.total)||0),0);
+  const grouped={};
+  soldItems.forEach(it=>{
+   const name=String(it.product_name||it.name||'Alaab aan magac lahayn');
+   const key=name+'|'+String(it.original_unit_cost??'unknown')+'|'+String(it.unit_price??0);
+   if(!grouped[key])grouped[key]={name,quantity:0,cost:it.original_unit_cost,price:Number(it.unit_price)||0,revenue:0,totalCost:0,profit:0,missingCost:it.original_unit_cost==null||it.original_unit_cost===''};
+   const q=Math.max(0,Number(it.quantity)||0),row=grouped[key];
+   row.quantity+=q;row.revenue+=row.price*q;
+   if(!row.missingCost){row.totalCost+=Math.max(0,Number(row.cost)||0)*q;row.profit+=(row.price-Math.max(0,Number(row.cost)||0))*q;}
+  });
+  const rows=Object.values(grouped).sort((a,b)=>a.name.localeCompare(b.name));
+  const monthMap={};sold.forEach(o=>{const d=new Date(o.created_at),key=d.toLocaleDateString('en-US',{month:'short',year:'2-digit'});monthMap[key]=(monthMap[key]||0)+Number(o.total||0)});
+  const months=Object.entries(monthMap).slice(-6),max=Math.max(1,...months.map(x=>x[1]));
+  $('#financeContent').innerHTML=
+   '<div class="finance-cards">'+
+   '<article><small>WADARTA IIBKA LA GEYEYEY</small><b>'+money(revenue)+'</b><span>Qiimaha iibka × tirada xabbaha</span></article>'+
+   '<article><small>KHARASHKA ALAABTA</small><b>'+money(cost)+'</b><span>Original Price × Quantity</span></article>'+
+   '<article><small>FAA’IIDADA</small><b>'+money(profit)+'</b><span>(Current Price − Original Price) × Quantity</span></article>'+
+   '<article><small>TIRADA XABBaha LA IIBIYEY</small><b>'+totalQty+'</b><span>'+sold.length+' dalab oo la geeyey</span></article></div>'+
+   '<div class="finance-grid"><section class="finance-panel"><h3>Habka xisaabinta</h3>'+
+   '<div class="finance-line"><span>Wadarta iibka</span><b>'+money(revenue)+'</b></div>'+
+   '<div class="finance-line"><span>Wadarta kharashka</span><b>− '+money(cost)+'</b></div>'+
+   '<div class="finance-line highlight"><span>Faa’iidada la xisaabiyey</span><b>'+money(profit)+'</b></div>'+
+   '<div class="finance-line"><span>Dalabyada sugaya</span><b>'+pending.length+'</b></div>'+
+   '<div class="finance-line"><span>Qiimaha dalabyada sugaya</span><b>'+money(pendingValue)+'</b></div></section>'+
+   '<section class="finance-panel"><h3>Tusaale xisaab</h3>'+
+   '<p>2 xabo × $5 halkii xabo = <b>$10 iib</b>.</p>'+
+   '<p>Haddii Original Price-ku yahay $3: 2 × $3 = $6 kharash.</p>'+
+   '<p>Faa’iido: $10 − $6 = <b>$4</b>.</p></section></div>'+
+   '<section class="finance-panel finance-chart"><h3>Iibka bil kasta</h3>'+
+   (months.length?months.map(([m,v])=>'<div class="bar-row"><span>'+safe(m)+'</span><div><i style="width:'+Math.max(2,v/max*100)+'%\"></i></div><b>'+money(v)+'</b></div>').join(''):'<p class="finance-muted">Weli iib la geeyey ma jiro muddadan.</p>')+'</section>'+
+   '<section class="finance-panel finance-product-breakdown"><h3>Faa’iidada alaab kasta</h3><div class="product-table"><table><thead><tr><th>ALAABTA</th><th>TIRADA</th><th>ORIGINAL / XABO</th><th>CURRENT / XABO</th><th>WADARTA IIBKA</th><th>KHARASHKA</th><th>FAA’IIDADA</th></tr></thead><tbody>'+
+   (rows.length?rows.map(r=>'<tr><td><b>'+safe(r.name)+'</b></td><td>'+r.quantity+'</td><td>'+ (r.missingCost?'Lama hayo':money(r.cost))+'</td><td>'+money(r.price)+'</td><td>'+money(r.revenue)+'</td><td>'+ (r.missingCost?'Lama hayo':money(r.totalCost))+'</td><td>'+(r.missingCost?'Lama xisaabin':money(r.profit))+'</td></tr>').join(''):'<tr><td colspan="7">Weli alaab la geeyey ma jirto muddadan.</td></tr>')+
+   '</tbody></table></div></section>'+
+   (unknown.length?'<div class="finance-warning">Fiiro gaar ah: '+unknown.length+' xabbo oo ku jira dalabyada la geeyey ma laha Original Price la kaydiyey. Faa’iidada guud waa qayb ahaan oo keliya; alaabtaas kharashkeeda waa in xogteeda laga helo si xisaabtu u dhamaystirnaato.</div>':'<div class="finance-note">Xisaabtu waxay ku salaysan tahay qiimaha halkii xabo iyo tirada xabbaha dalabyada la geeyey.</div>')+
+   '<div class="finance-foot">Dalabyada cusub, kuwa la xaqiijiyey iyo kuwa la joojiyey laguma darin iibka la dhammeeyey. Kharashyada kale sida gaadiidka ama kirada kuma jiraan faa’iidada.</div>';
+ };
+ $('#financeRange').onchange=render;render();
 }
 async function load(){if(!db){app.innerHTML='<main class="adminpage"><h1>UDUGHOUSE</h1><p>Netlify ku dar VITE_SUPABASE_URL iyo VITE_SUPABASE_ANON_KEY.</p></main>';return}let {data,error}=await db.from('products').select('*').order('id');if(error){app.textContent=error.message;return}products=data||[];location.hash==='#admin'?adminPage():home()}
 window.onhashchange=load;load();
