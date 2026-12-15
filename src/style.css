@@ -575,3 +575,10 @@ footer#contact>small{margin-top:8px}
 .order-filter-block .payment-filter button.active span{background:rgba(12,34,21,.16);color:#102016;font-weight:900}
 .order-detail-top{display:flex;justify-content:flex-end;padding:10px 0 3px}
 @media(max-width:650px){.order-filter-block .payment-filter button{flex:1 1 auto;min-height:36px;padding:8px 10px}}
+
+
+/* Active Orders filters: use background and typography, no check icons */
+.order-filter-block .payment-filter button{font-family:Inter,Arial,sans-serif;font-weight:600;letter-spacing:.1px;transition:background .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+.order-filter-block .payment-filter button.active{background:linear-gradient(135deg,#e8d18d 0%,#c3a45d 100%);border:1px solid #f0dca6;color:#142016;font-weight:800;letter-spacing:.2px;box-shadow:0 5px 16px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.28)}
+.order-filter-block .payment-filter button.active span{background:rgba(15,31,19,.13);color:#142016;font-weight:800}
+.order-filter-block .payment-filter button:not(.active):hover{background:rgba(45,78,57,.62);border-color:rgba(131,170,137,.55);color:#edf4e9}
